@@ -1,0 +1,27 @@
+{
+  "name": "mini-kafka",
+  "version": "1.0.0",
+  "description": "Distributed Message Broker built from scratch — Mini Kafka",
+  "main": "dist/index.js",
+  "scripts": {
+    "build":        "tsc",
+    "broker":       "ts-node src/broker/server.ts",
+    "producer":     "ts-node src/cli/producer.ts",
+    "consumer":     "ts-node src/cli/consumer.ts",
+    "bench":        "ts-node bench/benchmark.ts",
+    "cluster":      "ts-node src/cli/startCluster.ts",
+    "dev:broker":   "ts-node-dev --respawn src/broker/server.ts"
+  },
+  "dependencies": {
+    "uuid":    "^9.0.0",
+    "dotenv":  "^16.3.1",
+    "winston": "^3.11.0"
+  },
+  "devDependencies": {
+    "typescript":    "^5.3.2",
+    "ts-node":       "^10.9.2",
+    "ts-node-dev":   "^2.0.0",
+    "@types/node":   "^20.10.0",
+    "@types/uuid":   "^9.0.7"
+  }
+}

@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  broker-1:
+    build: .
+    container_name: mini-kafka-broker-1
+    environment:
+      BROKER_ID:   1
+      BROKER_HOST: 0.0.0.0
+      BROKER_PORT: 9092
+      DATA_DIR:    /data
+    ports:
+      - "9092:9092"
+    volumes:
+      - broker1_data:/data
+
+  broker-2:
+    build: .
+    container_name: mini-kafka-broker-2
+    environment:
+      BROKER_ID:   2
+      BROKER_HOST: 0.0.0.0
+      BROKER_PORT: 9093
+      DATA_DIR:    /data
+    ports:
+      - "9093:9092"
+    volumes:
+      - broker2_data:/data
+
+  broker-3:
+    build: .
+    container_name: mini-kafka-broker-3
+    environment:
+      BROKER_ID:   3
+      BROKER_HOST: 0.0.0.0
+      BROKER_PORT: 9094
+      DATA_DIR:    /data
+    ports:
+      - "9094:9092"
+    volumes:
+      - broker3_data:/data
+
+volumes:
+  broker1_data:
+  broker2_data:
+  broker3_data:
